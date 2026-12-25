@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21140f">
+  <meta name="description" content="VELORA Signature Cappuccino. A slower kind of coffee. Discover the ritual, the craft and the quiet indulgence.">
+  <title>VELORA — A slower kind of coffee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <style>
+    :root {
+      --espresso: #21140f;
+      --espresso-soft: #302019;
+      --mocha: #684832;
+      --copper: #b77b4f;
+      --champagne: #dfc8a8;
+      --cream: #eee4d5;
+      --ivory: #f7f2e9;
+      --ink: #2a1b14;
+      --muted: #79695d;
+      --line: rgba(70, 48, 34, .18);
+      --serif: "Italiana", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --display: "Manrope", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--espresso); }
+    body { margin: 0; color: var(--ivory); background: var(--espresso); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    ::selection { background: var(--copper); color: var(--espresso); }
+    .site-header {
+      position: absolute; z-index: 20; top: 0; left: 0; width: 100%;
+      height: 88px; padding: 0 clamp(22px, 5vw, 76px);
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      border-bottom: 1px solid rgba(239, 226, 207, .12);
+    }
+    .wordmark { display: inline-flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 27px; letter-spacing: .16em; color: var(--champagne); }
+    .wordmark-mark { width: 18px; height: 24px; display: inline-block; }
+    .nav-links { display: flex; align-items: center; gap: clamp(22px, 3.2vw, 52px); }
+    .nav-links a, .header-cta { color: rgba(247, 242, 233, .76); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; transition: color .25s; }
+    .nav-links a:hover, .header-cta:hover { color: var(--champagne); }
+    .header-right { display: flex; justify-content: flex-end; align-items: center; }
+    .header-cta { border-bottom: 1px solid rgba(223, 200, 168, .55); padding: 0 0 7px; color: var(--champagne); }
+    .menu-button { display: none; border: 0; color: var(--ivory); background: transparent; font-size: 22px; }
+    .hero {
+      min-height: 100svh; position: relative; isolation: isolate; overflow: hidden;
+      display: flex; align-items: center; padding: 116px clamp(22px, 8vw, 126px) 70px;
+      background:
+        radial-gradient(ellipse at 76% 48%, rgba(161, 104, 66, .25), transparent 32%),
+        radial-gradient(ellipse at 70% 86%, rgba(105, 62, 39, .2), transparent 36%),
+        linear-gradient(112deg, #1b100c 0%, #281911 52%, #1d120e 100%);
+    }
+    .hero:before {
+      content: ""; position: absolute; inset: 0; z-index: -1; opacity: .18; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+    .hero-copy { width: min(46%, 560px); position: relative; z-index: 3; padding-bottom: 18px; }
+    .eyebrow { display: flex; align-items: center; gap: 13px; color: var(--champagne); font-size: 9px; letter-spacing: .24em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 28px; height: 1px; background: var(--copper); }
+    .hero h1 {
+      color: var(--ivory); font-family: var(--serif); font-weight: 400;
+      font-size: clamp(68px, 8.6vw, 130px); letter-spacing: -.055em; line-height: .89;
+      margin: 33px 0 29px; max-width: 680px;
+    }
+    .hero h1 em { color: var(--champagne); font-weight: 400; }
+    .hero-description { color: rgba(247, 242, 233, .67); max-width: 335px; font-size: 13px; line-height: 1.9; margin: 0 0 34px; }
+    .hero-actions { display: flex; align-items: center; gap: 27px; }
+    .button-primary {
+      min-height: 48px; padding: 0 23px; display: inline-flex; justify-content: center; align-items: center; gap: 24px;
+      color: var(--espresso); background: var(--champagne); border: 1px solid var(--champagne);
+      font-size: 9px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase;
+      transition: background .25s, color .25s, transform .25s;
+    }
+    .button-primary:hover { background: transparent; color: var(--champagne); transform: translateY(-2px); }
+    .button-quiet { color: rgba(247, 242, 233, .78); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; border-bottom: 1px solid rgba(223, 200, 168, .5); padding-bottom: 7px; }
+    .hero-visual { position: absolute; inset: 0 0 0 42%; z-index: 1; pointer-events: none; }
+    #hero-canvas { width: 100%; height: 100%; display: block; }
+    .hero::after {
+      content:""; position:absolute; z-index:0; width:min(68vw,900px); aspect-ratio:1;
+      right:-4%; top:50%; transform:translateY(-50%); border-radius:50%;
+      border:1px solid rgba(223,200,168,.10);
+      box-shadow:0 0 0 42px rgba(223,200,168,.025),0 0 0 110px rgba(223,200,168,.018), inset 0 0 90px rgba(183,123,79,.035);
+      pointer-events:none;
+    }
+    .hero-atmosphere { position:absolute; z-index:0; inset:0; overflow:hidden; pointer-events:none; }
+    .hero-orbit { position:absolute; width:min(52vw,690px); aspect-ratio:1; right:5%; top:50%; transform:translateY(-50%) rotate(-22deg); border:1px solid rgba(223,200,168,.16); border-radius:50%; }
+    .hero-orbit::before { content:""; position:absolute; inset:9%; border:1px solid rgba(223,200,168,.08); border-radius:50%; }
+    .hero-orbit::after { content:""; position:absolute; width:7px; height:7px; left:13%; top:17%; border-radius:50%; background:#dfc8a8; box-shadow:0 0 18px 5px rgba(223,200,168,.35); animation:orbitDrift 13s linear infinite; transform-origin:260px 220px; }
+    .hero-floor-glow { position:absolute; width:min(40vw,520px); height:70px; right:13%; bottom:12%; border-radius:50%; background:rgba(196,133,84,.22); filter:blur(34px); animation:floorPulse 5s ease-in-out infinite; }
+    .hero-side-note { position:absolute; z-index:4; right:clamp(22px,5vw,76px); top:47%; writing-mode:vertical-rl; color:rgba(238,228,213,.34); font-size:8px; letter-spacing:.28em; text-transform:uppercase; }
+    .hero-stamp { position:absolute; z-index:4; right:clamp(54px,12vw,180px); bottom:13%; width:104px; height:104px; border:1px solid rgba(223,200,168,.3); border-radius:50%; display:grid; place-content:center; text-align:center; color:var(--champagne); background:rgba(37,22,15,.24); backdrop-filter:blur(5px); animation:stampFloat 6s ease-in-out infinite; }
+    .hero-stamp strong { font:24px var(--serif); font-weight:400; letter-spacing:.04em; }
+    .hero-stamp span { margin-top:3px; font-size:7px; letter-spacing:.19em; text-transform:uppercase; color:rgba(238,228,213,.58); }
+    .hero-bottomline { position:absolute; z-index:4; left:50%; bottom:37px; transform:translateX(-50%); color:rgba(238,228,213,.38); font:italic 15px var(--serif); letter-spacing:.04em; white-space:nowrap; }
+    @keyframes orbitDrift { from { transform:rotate(0deg) translateX(0); } to { transform:rotate(360deg) translateX(0); } }
+    @keyframes floorPulse { 0%,100% { opacity:.55; transform:scaleX(.88); } 50% { opacity:1; transform:scaleX(1.08); } }
+    @keyframes stampFloat { 0%,100% { transform:translateY(0) rotate(-7deg); } 50% { transform:translateY(-11px) rotate(-3deg); } }
+    .hero-light { position: absolute; pointer-events: none; width: 40vw; height: 70vh; top: 15%; right: 4%; background: radial-gradient(ellipse, rgba(219, 174, 126, .15), transparent 66%); filter: blur(22px); }
+    .hero-caption { position: absolute; z-index: 4; right: clamp(22px, 5vw, 76px); bottom: 36px; color: rgba(238, 228, 213, .48); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; }
+    .scroll-cue { position: absolute; bottom: 35px; left: clamp(22px, 8vw, 126px); display: flex; gap: 12px; align-items: center; color: rgba(238, 228, 213, .5); font-size: 8px; letter-spacing: .2em; text-transform: uppercase; }
+    .scroll-cue span { display: block; width: 38px; height: 1px; background: var(--copper); transform-origin: left; animation: cueLine 1.8s ease-in-out infinite; }
+    @keyframes cueLine { 0%,100% { transform: scaleX(.45); opacity: .5; } 50% { transform: scaleX(1); opacity: 1; } }
+    .intro {
+      min-height: 92vh; padding: 118px clamp(24px, 8vw, 126px) 105px;
+      background: linear-gradient(180deg, #eee4d5 0%, #f5eee4 100%); color: var(--ink);
+      display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: clamp(42px, 7vw, 112px);
+      position: relative; isolation: isolate; overflow: hidden;
+    }
+    .intro:before {
+      content: "SLOW"; position: absolute; z-index: -1; left: -2.5vw; bottom: -8vw;
+      color: rgba(104,72,50,.045); font: 400 clamp(190px, 29vw, 430px)/.8 var(--serif);
+      letter-spacing: -.09em; pointer-events: none;
+    }
+    .intro-copy-block { position: relative; z-index: 2; padding: 22px 0 12px; }
+    .intro-kicker, .section-kicker { color: var(--mocha); font-size: 9px; letter-spacing: .21em; text-transform: uppercase; }
+    .intro h2 { font: 400 clamp(54px, 6.7vw, 98px)/.91 var(--serif); letter-spacing: -.055em; margin: 27px 0 26px; max-width: 680px; }
+    .intro h2 em { color: var(--copper); }
+    .intro-copy { max-width: 390px; color: #756355; font-size: 13px; line-height: 1.95; }
+    .intro-details { display:flex; gap:clamp(18px,2.8vw,42px); flex-wrap:wrap; margin-top:42px; padding-top:20px; border-top:1px solid rgba(70,48,34,.2); }
+    .intro-details span { color:#8a7768; font-size:8px; letter-spacing:.16em; text-transform:uppercase; }
+    .intro-details strong { display:block; color:#493024; font:20px var(--serif); font-weight:400; margin-bottom:5px; }
+    .intro-visual { position:relative; min-height: min(66vh, 650px); overflow:visible; }
+    .intro-photo { position:absolute; inset:0 5% 5% 0; overflow:hidden; background:#b58a68; box-shadow:0 28px 70px rgba(59,37,24,.16); }
+    .intro-photo:after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 50%, rgba(28,17,12,.36)); pointer-events:none; }
+    .intro-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; filter:saturate(.72) contrast(1.04); transform:scale(1.04); }
+    .intro-photo-index { position:absolute; z-index:2; top:22px; left:24px; color:rgba(255,245,232,.84); font-size:8px; letter-spacing:.2em; text-transform:uppercase; }
+    .photo-caption { position:absolute; z-index:2; bottom:25px; left:26px; color:#fff5e8; font:italic 30px var(--serif); text-shadow:0 2px 16px rgba(0,0,0,.28); }
+    .intro-side-card { position:absolute; z-index:3; right:0; bottom:0; width:min(230px,48%); padding:24px 25px 26px; color:var(--ivory); background:#2b1b13; box-shadow:0 18px 48px rgba(37,22,15,.2); }
+    .intro-side-card span { color:#c99b73; font-size:8px; letter-spacing:.19em; text-transform:uppercase; }
+    .intro-side-card strong { display:block; margin-top:13px; font:27px/.98 var(--serif); font-weight:400; }
+    .intro-side-card small { display:block; margin-top:14px; color:rgba(247,242,233,.55); font-size:9px; letter-spacing:.08em; }
+    .iced-latte {
+      min-height:100svh;padding:112px clamp(24px,7vw,108px);display:grid;grid-template-columns:.72fr 1.28fr;align-items:center;gap:2vw;
+      position:relative;isolation:isolate;overflow:hidden;color:var(--ivory);
+      background:radial-gradient(ellipse at 73% 47%,rgba(179,104,66,.32),transparent 34%),radial-gradient(ellipse at 80% 82%,rgba(103,49,28,.3),transparent 40%),linear-gradient(118deg,#160d0a 0%,#2b1912 52%,#160d0a 100%);
+    }
+    .iced-latte:before{content:"COCOA";position:absolute;z-index:-1;left:-3vw;bottom:-7vw;color:rgba(238,228,213,.025);font:clamp(150px,24vw,360px)/.8 var(--serif);letter-spacing:-.08em;pointer-events:none}
+    .iced-latte:after{content:"";position:absolute;z-index:-1;inset:0;opacity:.12;pointer-events:none;background-image:radial-gradient(rgba(239,207,177,.45) .55px,transparent .7px);background-size:5px 5px;mask-image:linear-gradient(90deg,transparent,black 55%,transparent)}
+    .iced-latte-copy{position:relative;z-index:2;max-width:470px;padding:35px 0}
+    .iced-latte-copy .section-kicker{color:#c99a76}
+    .iced-latte-copy h2{margin:28px 0 25px;font:400 clamp(64px,7.6vw,110px)/.82 var(--serif);letter-spacing:-.065em}
+    .iced-latte-copy h2 em{color:#d3a17c}
+    .iced-latte-copy p{max-width:350px;color:rgba(247,242,233,.68);font-size:13px;line-height:2}
+    .iced-latte-details{display:flex;gap:clamp(18px,2.2vw,32px);flex-wrap:wrap;margin-top:38px;padding-top:21px;border-top:1px solid rgba(238,228,213,.18)}
+    .iced-latte-details span{color:rgba(238,228,213,.58);font-size:8px;letter-spacing:.14em;text-transform:uppercase}
+    .iced-latte-details strong{display:block;color:#d7b18e;font:22px var(--serif);font-weight:400;margin-bottom:6px}
+    .iced-latte-caption{display:flex;align-items:center;gap:14px;margin-top:42px;color:rgba(238,228,213,.42);font-size:8px;letter-spacing:.2em}
+    .iced-latte-caption i{width:34px;height:1px;background:#a96f4e}
+    .iced-latte-visual{height:min(88vh,820px);min-height:540px;position:relative;isolation:isolate;margin-right:-3vw}
+    .iced-latte-visual:before{content:"";position:absolute;z-index:0;width:78%;height:82%;left:11%;top:8%;border:1px solid rgba(224,190,159,.11);border-radius:50%;transform:rotate(-19deg);box-shadow:0 0 90px rgba(176,99,58,.09),inset 0 0 80px rgba(176,99,58,.05);animation:latteHalo 12s ease-in-out infinite alternate}
+    .iced-latte-visual:after{content:"";position:absolute;z-index:0;width:56%;height:12%;left:22%;bottom:8%;border-radius:50%;background:rgba(196,111,66,.42);filter:blur(45px);animation:latteGlow 5s ease-in-out infinite}
+    .iced-latte-photo{display:block!important;visibility:visible!important;opacity:1!important;position:absolute;z-index:2;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;filter:saturate(.96) contrast(1.04);mix-blend-mode:normal;transform:scale(1.02);will-change:transform,clip-path,opacity;animation:lattePhotoFloat 7s ease-in-out infinite}
+    @keyframes lattePhotoFloat{0%,100%{transform:translateY(0) scale(1.02)}50%{transform:translateY(-12px) scale(1.045)}}
+    .iced-latte-visual{perspective:1100px}
+    .iced-latte-visual .latte-side-note,.iced-latte-visual .latte-bottom-note{transition:transform .8s ease,opacity .8s ease}
+    .iced-latte-visual.in-view .latte-side-note{transform:translateY(-12px);opacity:.85}
+    .iced-latte-visual.in-view .latte-bottom-note{transform:translate(-50%,-8px);opacity:1}
+    .iced-latte-glow,.iced-latte-orbit{display:none}
+    .latte-side-note{position:absolute;z-index:3;right:2%;top:13%;writing-mode:vertical-rl;color:rgba(238,228,213,.4);font-size:8px;letter-spacing:.22em}
+    .latte-bottom-note{position:absolute;z-index:3;left:50%;bottom:1%;transform:translateX(-50%);white-space:nowrap;color:rgba(238,228,213,.58);font:italic 18px var(--serif)}
+    @keyframes latteGlow{0%,100%{opacity:.55;transform:scaleX(.88)}50%{opacity:1;transform:scaleX(1.08)}}
+    @keyframes latteHalo{from{transform:rotate(-19deg) scale(.96);opacity:.65}to{transform:rotate(-13deg) scale(1.04);opacity:1}}
+    .craft { background: radial-gradient(ellipse at 12% 18%, rgba(164, 111, 76, .34) 0%, transparent 43%), radial-gradient(ellipse at 88% 82%, rgba(91, 57, 39, .48) 0%, transparent 46%), linear-gradient(118deg, #302017 0%, #211711 48%, #39251b 100%); color: var(--ivory); padding: 128px clamp(24px, 8vw, 126px) 145px; position:relative; overflow:hidden; }
+    .craft:before { content:""; position:absolute; width:520px; height:520px; border:1px solid rgba(221,188,153,.09); border-radius:50%; right:-210px; top:8%; box-shadow:0 0 0 48px rgba(221,188,153,.018),0 0 0 96px rgba(221,188,153,.012); pointer-events:none; }
+    .craft-head { display:flex; align-items:end; justify-content:space-between; gap:36px; margin-bottom:58px; position:relative; z-index:1; }
+    .craft .section-kicker { color:#bd9878; }
+    .craft h2 { font:400 clamp(48px,6vw,82px)/.96 var(--serif); letter-spacing:-.045em; margin:17px 0 0; color:#f3e9dc; }
+    .craft-head p { max-width:310px; color:rgba(243,233,220,.58); font-size:12px; line-height:1.95; margin:0 0 5px; }
+    .craft-grid { display:grid; grid-template-columns:1.08fr .84fr 1.08fr; gap:22px; align-items:start; position:relative; z-index:1; }
+    .craft-card { position:relative; overflow:hidden; margin:0; background:#34251c; }
+    .craft-card:nth-child(2) { margin-top:76px; }
+    .craft-card:nth-child(3) { margin-top:20px; }
+    .craft-card:after { content:""; position:absolute; inset:48% 0 0; background:linear-gradient(transparent,rgba(20,13,9,.62)); pointer-events:none; }
+    .craft-card img { display:block; width:100%; aspect-ratio:.92; object-fit:cover; filter:saturate(.88) contrast(1.04); transition:transform 1.1s cubic-bezier(.2,.65,.2,1),filter .8s ease; }
+    .craft-card:nth-child(2) img { aspect-ratio:.78; }
+    .craft-card:hover img { transform:scale(1.045); filter:saturate(1.02) contrast(1.04); }
+    .craft-card figcaption { position:absolute; z-index:2; left:22px; right:20px; bottom:20px; display:flex; flex-direction:column; gap:5px; color:#fff4e7; }
+    .craft-card strong { font:26px var(--serif); font-weight:400; }
+    .craft-card span { color:rgba(255,244,231,.7); font-size:8px; letter-spacing:.18em; text-transform:uppercase; }
+    .craft-card .craft-index { position:absolute; z-index:2; top:17px; left:18px; color:rgba(255,244,231,.82); font-size:8px; letter-spacing:.2em; }
+    .showcase {
+      min-height: 100svh; padding: 110px clamp(24px, 8vw, 126px); color: var(--ivory);
+      background: radial-gradient(ellipse at 75% 48%, rgba(173, 113, 70, .21), transparent 32%), #241710;
+      display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 7vw; overflow: hidden;
+    }
+    .showcase h2 { font: 400 clamp(52px, 6.5vw, 92px)/.93 var(--serif); letter-spacing: -.05em; margin: 23px 0; }
+    .showcase h2 em { color: var(--champagne); }
+    .showcase-copy p { color: rgba(247, 242, 233, .65); font-size: 13px; line-height: 1.95; max-width: 340px; }
+    .showcase-note { margin-top: 35px; color: var(--champagne); font-size: 9px; text-transform: uppercase; letter-spacing: .19em; }
+    .flavour-picker { display:flex; gap:10px; flex-wrap:wrap; margin-top:30px; }
+    .flavour-option { border:1px solid rgba(238,228,213,.28); background:transparent; color:rgba(247,242,233,.72); padding:11px 14px; cursor:pointer; font-size:9px; letter-spacing:.12em; text-transform:uppercase; transition:all .35s ease; }
+    .flavour-option:hover,.flavour-option[aria-pressed="true"] { border-color:var(--flavour-accent,#dfc8a8); color:var(--flavour-accent,#dfc8a8); background:rgba(255,255,255,.055); transform:translateY(-2px); }
+    .showcase { transition:background 1s ease; }
+    .flavour-meta { margin-top:22px; min-height:70px; }
+    .flavour-meta strong { display:block; color:var(--flavour-accent,#dfc8a8); font:26px var(--serif); font-weight:400; margin-bottom:7px; transition:color .4s; }
+    .flavour-meta span { color:rgba(247,242,233,.56); font-size:10px; letter-spacing:.08em; }
+    .detail-product { height: min(72vh, 650px); min-height: 440px; position: relative; cursor: grab; }
+    .product-flavour-ghost {
+      position:absolute; z-index:0; left:50%; top:50%; transform:translate(-50%,-50%);
+      width:140%; text-align:center; pointer-events:none; white-space:nowrap; overflow:visible;
+      color:rgba(238,228,213,.22); font:italic 400 clamp(42px,6.2vw,88px)/1 var(--serif);
+      letter-spacing:-.04em; text-transform:none; transition:opacity .55s ease, color .7s ease;
+      user-select:none;
+    }
+    .detail-product #detail-canvas { position:relative; z-index:1; }
+    .detail-product .drag-note { z-index:3; bottom:0; }
+    .detail-product:active { cursor: grabbing; }
+    #detail-canvas { width: 100%; height: 100%; display: block; }
+    .drag-note { position: absolute; left: 50%; bottom: 7px; transform: translateX(-50%); color: rgba(238, 228, 213, .43); font-size: 8px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
+    .ritual { min-height: 90vh; position: relative; display: flex; align-items: end; padding: 110px clamp(24px, 8vw, 126px); overflow: hidden; background: #352218; }
+    .ritual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.53) saturate(.72); }
+    .ritual:after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(25,15,10,.7), rgba(25,15,10,.05) 80%), linear-gradient(0deg, rgba(25,15,10,.55), transparent 65%); }
+    .ritual-copy { position: relative; z-index: 2; max-width: 650px; }
+    .ritual h2 { font: 400 clamp(58px, 8vw, 112px)/.9 var(--serif); letter-spacing: -.05em; margin: 24px 0; }
+    .ritual h2 em { color: var(--champagne); }
+    .ritual p { color: rgba(247,242,233,.75); max-width: 360px; font-size: 13px; line-height: 1.9; }
+    .closing { padding: 115px 24px 90px; text-align: center; background: var(--cream); color: var(--ink); }
+    .closing-mark { width: 28px; height: 36px; margin: 0 auto 25px; display: block; }
+    .closing h2 { font: 400 clamp(58px, 9vw, 126px)/.92 var(--serif); letter-spacing: -.055em; margin: 0 auto 24px; max-width: 1000px; }
+    .closing h2 em { color: var(--copper); }
+    .closing p { color: #79695d; font-size: 12px; margin: 0 auto 32px; }
+    .closing .button-primary { background: var(--espresso); color: var(--ivory); border-color: var(--espresso); }
+    .closing .button-primary:hover { background: transparent; color: var(--espresso); }
+    .site-footer { padding: 30px clamp(24px, 5vw, 76px); background: var(--espresso); display: flex; justify-content: space-between; align-items: center; gap: 24px; color: rgba(238,228,213,.52); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .site-footer .wordmark { font-size: 20px; }
+    .footer-links { display: flex; gap: 25px; }
+    .footer-links a:hover { color: var(--champagne); }
+    .motion-ready .reveal { opacity: 0; transform: translateY(34px); filter: blur(5px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1), filter .9s cubic-bezier(.2,.7,.2,1); }
+    .motion-ready .reveal.in-view { opacity: 1; transform: translateY(0); filter: blur(0); }
+    .motion-ready .reveal-left { opacity: 0; transform: translateX(-28px); filter: blur(4px); transition: opacity .9s ease, transform .9s ease, filter .9s ease; }
+    .motion-ready .reveal-left.in-view { opacity: 1; transform: translateX(0); filter: blur(0); }
+    @media (max-width: 900px) {
+      .site-header { height: 76px; }
+      .nav-links { gap: 19px; }
+      .nav-links a, .header-cta { font-size: 8px; }
+      .hero-copy { width: 49%; }
+      .hero h1 { font-size: clamp(64px, 9vw, 100px); }
+      .iced-latte { gap:3vw; }
+      .intro-photo { min-height: 420px; }
+      .showcase { gap: 3vw; }
+    }
+    @media (max-width: 640px) {
+      .site-header { grid-template-columns: 1fr auto; padding: 0 21px; height: 70px; }
+      .nav-links { display: none; }
+      .wordmark { font-size: 23px; }
+      .header-right { grid-column: 2; }
+      .menu-button { display: block; margin-left: 18px; }
+      .hero { min-height: 880px; min-height: 100svh; padding: 124px 24px 360px; align-items: start; }
+      .hero-copy { width: 100%; max-width: 440px; }
+      .hero h1 { font-size: clamp(66px, 17vw, 92px); margin: 26px 0 20px; }
+      .hero-description { max-width: 300px; font-size: 12px; }
+      .hero-visual { inset: 32% -12% 0 8%; }
+      .hero-caption { bottom: 22px; right: 22px; font-size: 7px; }
+      .hero::after { width:115vw; right:-32%; top:58%; }
+      .hero-orbit { width:92vw; right:-15%; top:59%; }
+      .hero-stamp { width:78px; height:78px; right:24px; bottom:14%; }
+      .hero-stamp strong { font-size:19px; }
+      .hero-side-note { display:none; }
+      .hero-bottomline { bottom:58px; left:50%; font-size:13px; }
+      .scroll-cue { bottom: 22px; left: 24px; }
+      .iced-latte { grid-template-columns:1fr; padding:88px 24px 72px; gap:8px; }
+      .iced-latte-copy h2 { font-size:clamp(68px,17vw,92px); }
+      .iced-latte-visual { height:470px; min-height:420px; margin:0 -18px; }
+      .intro-photo { inset:0 8% 7% 0; }
+      .intro-side-card { width:190px; padding:20px; }
+      .intro-side-card strong { font-size:25px; }
+      .intro-details { gap:22px; margin-top:32px; }
+      .craft { padding: 86px 24px 100px; }
+      .craft-head { display: block; margin-bottom: 32px; }
+      .craft-head p { margin-top: 20px; }
+      .craft-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .craft-card:nth-child(2), .craft-card:nth-child(3) { margin-top: 0; }
+      .craft-card:nth-child(3) { grid-column: 1 / -1; width: 72%; margin: 0 auto; }
+      .craft-card img { aspect-ratio: .82; }
+      .craft-card strong { font-size: 20px; }
+      .craft-card span { font-size: 7px; }
+      .showcase { grid-template-columns: 1fr; padding: 85px 24px 65px; gap: 10px; }
+      .showcase h2 { font-size: 65px; }
+      .detail-product { height: 430px; min-height: 360px; margin: 0 -20px; }
+      .ritual { min-height: 690px; padding: 85px 24px; }
+      .ritual h2 { font-size: 76px; }
+      .closing { padding: 90px 24px 76px; }
+      .closing h2 { font-size: 69px; }
+      .site-footer { flex-direction: column; text-align: center; padding: 32px 20px; }
+      .footer-links { gap: 18px; flex-wrap: wrap; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal, .reveal-left { opacity: 1; transform: none; filter: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="VELORA home">
+      <svg class="wordmark-mark" viewBox="0 0 24 32" fill="none" aria-hidden="true"><path d="M3 26C4 12 13 5 22 3C20 15 13 25 3 26Z" fill="#B77B4F"/><path d="M4 27C9 19 14 13 21 5" stroke="#EAD8BE" stroke-width="1.2"/></svg>
+      VELORA
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#blend">The blend</a>
+      <a href="#craft">The craft</a>
+      <a href="#ritual">The ritual</a>
+    </nav>
+    <div class="header-right">
+      <a class="header-cta" href="#closing">Discover Velora</a>
+      <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero">
+      <div class="hero-atmosphere" aria-hidden="true"><div class="hero-orbit"></div><div class="hero-floor-glow"></div></div>
+      <div class="hero-light"></div>
+      <div class="hero-copy">
+        <div class="eyebrow">Signature cappuccino</div>
+        <h1>A slower<br>kind of <em>coffee.</em></h1>
+        <p class="hero-description">A little richness. A little stillness. A cappuccino made for the moments you choose to keep.</p>
+        <div class="hero-actions">
+          <a class="button-primary" href="#blend">Discover the blend <span>↗</span></a>
+          <a class="button-quiet" href="#craft">Our approach</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Interactive three dimensional VELORA cappuccino can">
+        <canvas id="hero-canvas"></canvas>
+      </div>
+      <div class="hero-stamp" aria-hidden="true"><strong>250</strong><span>ml · crafted slowly</span></div>
+      <div class="hero-side-note" aria-hidden="true">A considered coffee experience</div>
+      <div class="hero-bottomline">A little richness. A little stillness.</div>
+      <div class="scroll-cue"><span></span>Scroll to discover</div>
+      <div class="hero-caption">VELORA Signature Cappuccino</div>
+    </section>
+
+    <section class="showcase" id="showcase">
+      <div class="showcase-copy">
+        <div class="section-kicker reveal" style="color:#c89a73">Find your flavour</div>
+        <h2 class="reveal">A moment<br>in every <em>shade.</em></h2>
+        <p class="reveal" id="flavour-description">Our signature cappuccino, wrapped in a satin champagne finish with a warm copper signature.</p>
+        <div class="flavour-meta" aria-live="polite"><strong id="flavour-name">Signature Cappuccino</strong><span id="flavour-note">Smooth espresso · Silky milk · 250 ml</span></div>
+        <div class="flavour-picker reveal" role="group" aria-label="Choose a VELORA flavour">
+          <button class="flavour-option" data-flavour="signature" aria-pressed="true">Signature</button>
+          <button class="flavour-option" data-flavour="caramel" aria-pressed="false">Caramel</button>
+          <button class="flavour-option" data-flavour="mocha" aria-pressed="false">Dark Mocha</button>
+          <button class="flavour-option" data-flavour="vanilla" aria-pressed="false">Vanilla</button>
+          <button class="flavour-option" data-flavour="icedChocolate" aria-pressed="false">Iced Chocolate</button>
+        </div>
+        <div class="showcase-note reveal">Select a flavour · Drag the can to explore</div>
+      </div>
+      <div class="detail-product reveal" id="detail-product">
+        <canvas id="detail-canvas" aria-label="Interactive three dimensional VELORA can. Drag to rotate."></canvas>
+        <div class="product-flavour-ghost" id="product-flavour-ghost" aria-hidden="true">Signature Cappuccino</div>
+        <div class="drag-note">Drag to explore</div>
+      </div>
+    </section>
+
+    <section class="iced-latte" id="blend">
+      <div class="iced-latte-copy">
+        <div class="section-kicker reveal">A colder kind of indulgence · VELORA</div>
+        <h2 class="reveal">Meet your<br>chocolate<br><em>chill.</em></h2>
+        <p class="reveal">Bold espresso, mellow milk and deep chocolate — poured over ice for a slow, silky finish. A little darker. A little cooler. Entirely VELORA.</p>
+        <div class="iced-latte-details reveal">
+          <span><strong>01</strong>Chilled espresso</span>
+          <span><strong>02</strong>Dark cocoa</span>
+          <span><strong>03</strong>Silky milk</span>
+        </div>
+        <div class="iced-latte-caption reveal"><span>THE NEW POUR</span><i></i><span>VELORA · 250 ML</span></div>
+      </div>
+      <div class="iced-latte-visual in-view" aria-label="Animated three-dimensional iced chocolate latte in a glass">
+        <img class="iced-latte-photo" src="https://raw.githubusercontent.com/Irfaan787/irfan-s-digital-canvas/velora-site/velora/iced-chocolate-latte.jpg" alt="A freshly poured iced chocolate latte in a clear glass, with creamy coffee layers, ice and condensation" loading="eager" fetchpriority="high">
+        <div class="latte-side-note">DARK CHOCOLATE · COLD ESPRESSO · ICE</div>
+        <div class="latte-bottom-note">A new way to take your time.</div>
+      </div>
+    </section>
+
+    <section class="craft" id="craft">
+      <div class="craft-head">
+        <div>
+          <div class="section-kicker reveal">The art of the pour</div>
+          <h2 class="reveal">Made of<br><em style="font-style:italic;color:#c9a17d">good things.</em></h2>
+        </div>
+        <p class="reveal">A little patience. Beautifully pulled espresso. Silky milk. Every layer has its place in the VELORA ritual.</p>
+      </div>
+      <div class="craft-grid">
+        <figure class="craft-card reveal">
+          <span class="craft-index">01 / THE BASE</span>
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1200&q=90" alt="Rich espresso coffee with a silky crema, photographed close up" loading="lazy">
+          <figcaption><strong>First, the coffee.</strong><span>Deep · Rounded · Intense</span></figcaption>
+        </figure>
+        <figure class="craft-card reveal">
+          <span class="craft-index">02 / THE TEXTURE</span>
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=90" alt="Milk being poured into freshly brewed espresso" loading="lazy">
+          <figcaption><strong>Then, the silk.</strong><span>Soft · Smooth · Balanced</span></figcaption>
+        </figure>
+        <figure class="craft-card reveal">
+          <span class="craft-index">03 / THE FINISH</span>
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=90" alt="A beautifully finished coffee in warm natural light" loading="lazy">
+          <figcaption><strong>Worth slowing for.</strong><span>Warm · Velvety · VELORA</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    
+
+    <section class="ritual" id="ritual">
+      <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=2200&q=88" alt="A quiet, warmly lit coffee space" loading="lazy">
+      <div class="ritual-copy">
+        <div class="section-kicker reveal" style="color:#e0b88e">A softer rhythm</div>
+        <h2 class="reveal">Make space<br>for <em>slow.</em></h2>
+        <p class="reveal">A familiar ritual can make an ordinary day feel a little more considered. Open, pour, settle in and let the moment be yours.</p>
+      </div>
+    </section>
+
+    <section class="closing" id="closing">
+      <svg class="closing-mark" viewBox="0 0 24 32" fill="none" aria-hidden="true"><path d="M3 26C4 12 13 5 22 3C20 15 13 25 3 26Z" fill="#B77B4F"/><path d="M4 27C9 19 14 13 21 5" stroke="#F1E7D9" stroke-width="1.2"/></svg>
+      <div class="section-kicker reveal">VELORA Signature Cappuccino</div>
+      <h2 class="reveal">Make room for<br><em>a moment.</em></h2>
+      <p class="reveal">A slower kind of coffee.</p>
+      <a class="button-primary reveal" href="#top">Return to the beginning <span>↑</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark" href="#top">VELORA</a>
+    <div class="footer-links">
+      <a href="#blend">The blend</a>
+      <a href="#craft">The craft</a>
+      <a href="#ritual">The ritual</a>
+    </div>
+    <span>© VELORA Studio</span>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script type="module">
+    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const gsapReady = Boolean(window.gsap && window.ScrollTrigger);
+    if (gsapReady) gsap.registerPlugin(ScrollTrigger);
+
+    const flavours = {
+      signature:{name:"Signature Cappuccino",note:"Smooth espresso · Silky milk · 250 ml",description:"Our signature cappuccino, wrapped in a satin champagne finish with a warm copper signature.",labelTop:"SIGNATURE",labelBottom:"CAPPUCCINO",base:["#d9bd98","#ead7ba","#e5cfad","#d7b992","#c9a77d"],ink:"#4a2c20",accent:"#dfc8a8",metal:0xd9c29f,background:"radial-gradient(ellipse at 75% 48%, rgba(173,113,70,.25), transparent 34%), #241710"},
+      caramel:{name:"Caramel Cappuccino",note:"Toasted caramel · Creamy milk · 250 ml",description:"A softer, sweeter note with toasted caramel tones and a golden satin finish.",labelTop:"TOASTED",labelBottom:"CARAMEL",base:["#a66d42","#d49b65","#c88a51","#b77a48","#8e5837"],ink:"#4b2818",accent:"#d9a36c",metal:0xb98558,background:"radial-gradient(ellipse at 75% 48%, rgba(205,139,77,.32), transparent 35%), #2c1a11"},
+      mocha:{name:"Dark Mocha",note:"Cocoa depth · Espresso · 250 ml",description:"Deep cocoa character meets a rich espresso palette, finished in dark, understated metallic tones.",labelTop:"DARK",labelBottom:"MOCHA",base:["#4b3028","#755044","#624034","#53372d","#39231e"],ink:"#f0dfca",accent:"#bd8b69",metal:0x755346,background:"radial-gradient(ellipse at 75% 48%, rgba(117,70,51,.3), transparent 35%), #160f0d"},
+      vanilla:{name:"Vanilla Cappuccino",note:"Soft vanilla · Silky milk · 250 ml",description:"A delicate vanilla-inspired finish in warm ivory, with a quiet touch of champagne.",labelTop:"SOFT",labelBottom:"VANILLA",base:["#e8ddc8","#f4ead8","#eee2cd","#dfd0b7","#cbb99c"],ink:"#594534",accent:"#ead9b9",metal:0xe0d2b9,background:"radial-gradient(ellipse at 75% 48%, rgba(225,202,163,.22), transparent 35%), #292019"},
+      icedChocolate:{name:"Iced Chocolate Latte",note:"Cold-brew espresso · Dark chocolate · 250 ml",description:"A chilled espresso latte layered with deep cocoa and silky milk, finished in a dark satin can with warm copper accents.",labelTop:"ICED",labelBottom:"CHOCOLATE LATTE",base:["#291a16","#523328","#704b39","#3a241e","#211512"],ink:"#f0dfca",accent:"#c99770",metal:0x5c4032,background:"radial-gradient(ellipse at 72% 48%, rgba(166,104,69,.34), transparent 32%), radial-gradient(ellipse at 30% 80%, rgba(221,190,157,.08), transparent 40%), #1b100d"}
+    };
+
+    function makeLabelTexture(flavourKey = "signature") {
+      const canvas = document.createElement("canvas");
+      canvas.width = 2048;
+      canvas.height = 1024;
+      const ctx = canvas.getContext("2d");
+
+      const flavour = flavours[flavourKey] || flavours.signature;
+      const base = ctx.createLinearGradient(0, 0, 2048, 0);
+      flavour.base.forEach((colour, index) => base.addColorStop(index / (flavour.base.length - 1), colour));
+      ctx.fillStyle = base;
+      ctx.fillRect(0, 0, 2048, 1024);
+
+      const sheen = ctx.createLinearGradient(0, 0, 0, 1024);
+      sheen.addColorStop(0, "rgba(255,248,230,.38)");
+      sheen.addColorStop(.18, "rgba(255,248,230,.08)");
+      sheen.addColorStop(.52, "rgba(89,50,26,.035)");
+      sheen.addColorStop(1, "rgba(92,54,31,.18)");
+      ctx.fillStyle = sheen;
+      ctx.fillRect(0, 0, 2048, 1024);
+
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = flavourKey === "mocha" ? "rgba(190,139,105,.92)" : flavourKey === "vanilla" ? "rgba(173,137,91,.9)" : flavourKey === "caramel" ? "rgba(115,61,32,.9)" : "rgba(139,82,48,.88)";
+      ctx.lineWidth = 26;
+      ctx.beginPath();
+      ctx.moveTo(-60, 745);
+      ctx.bezierCurveTo(380, 635, 525, 910, 960, 795);
+      ctx.bezierCurveTo(1300, 705, 1560, 510, 2110, 595);
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(244,223,190,.9)";
+      ctx.lineWidth = 11;
+      ctx.beginPath();
+      ctx.moveTo(-40, 785);
+      ctx.bezierCurveTo(360, 690, 540, 955, 970, 838);
+      ctx.bezierCurveTo(1320, 744, 1570, 555, 2090, 635);
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(111,61,36,.58)";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(-40, 702);
+      ctx.bezierCurveTo(400, 584, 570, 855, 970, 755);
+      ctx.bezierCurveTo(1370, 660, 1620, 470, 2090, 555);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(1024, 0);
+      ctx.fillStyle = "#603b29";
+      ctx.beginPath();
+      ctx.moveTo(-23, 268);
+      ctx.bezierCurveTo(-18, 222, 24, 180, 78, 172);
+      ctx.bezierCurveTo(66, 224, 24, 265, -23, 268);
+      ctx.fill();
+      ctx.strokeStyle = "#f0dfc5";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(-20, 274);
+      ctx.quadraticCurveTo(20, 225, 71, 181);
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = flavour.ink;
+      ctx.font = "122px Georgia, serif";
+      ctx.letterSpacing = "20px";
+      ctx.fillText("VELORA", 0, 425);
+      ctx.fillStyle = flavourKey === "icedChocolate" ? "#d7b08c" : "#704a32";
+      ctx.font = "32px Arial, sans-serif";
+      ctx.letterSpacing = "13px";
+      ctx.fillText(flavour.labelTop || "SIGNATURE", 0, 495);
+      ctx.font = flavourKey === "icedChocolate" ? "29px Arial, sans-serif" : "36px Arial, sans-serif";
+      ctx.letterSpacing = flavourKey === "icedChocolate" ? "7px" : "11px";
+      ctx.fillText(flavour.labelBottom || "CAPPUCCINO", 0, 548);
+      ctx.fillStyle = "#513322";
+      ctx.font = "24px Arial, sans-serif";
+      ctx.letterSpacing = "6px";
+      ctx.fillText("250 ML", 0, 925);
+      ctx.restore();
+
+      for (let i = 0; i < 2600; i++) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        const alpha = Math.random() * .035;
+        ctx.fillStyle = "rgba(65,42,27," + alpha + ")";
+        ctx.fillRect(x, y, 1.3, 1.3);
+      }
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.wrapS = THREE.RepeatWrapping;
+      texture.offset.x = .5;
+      texture.anisotropy = 8;
+      return texture;
+    }
+
+    function createCan() {
+      const group = new THREE.Group();
+      let labelTexture = makeLabelTexture();
+
+      const metal = new THREE.MeshPhysicalMaterial({
+        color: 0xd9c29f, metalness: .78, roughness: .24,
+        clearcoat: .65, clearcoatRoughness: .22
+      });
+      const labelMaterial = new THREE.MeshPhysicalMaterial({
+        map: labelTexture, metalness: .38, roughness: .34,
+        clearcoat: .32, clearcoatRoughness: .28
+      });
+      const lidMaterial = new THREE.MeshStandardMaterial({
+        color: 0x9e8060, metalness: .88, roughness: .22
+      });
+      const pullMaterial = new THREE.MeshStandardMaterial({
+        color: 0x6d4932, metalness: .82, roughness: .24
+      });
+
+      const profile = [
+        new THREE.Vector2(0, -1.78), new THREE.Vector2(.73, -1.78),
+        new THREE.Vector2(.81, -1.74), new THREE.Vector2(.845, -1.65),
+        new THREE.Vector2(.845, 1.53), new THREE.Vector2(.82, 1.62),
+        new THREE.Vector2(.76, 1.68), new THREE.Vector2(.755, 1.72),
+        new THREE.Vector2(.79, 1.75), new THREE.Vector2(.79, 1.78),
+        new THREE.Vector2(0, 1.78)
+      ];
+      const shell = new THREE.Mesh(new THREE.LatheGeometry(profile, 128), metal);
+      shell.castShadow = true;
+      shell.receiveShadow = true;
+      group.add(shell);
+
+      const label = new THREE.Mesh(
+        new THREE.CylinderGeometry(.849, .849, 3.18, 160, 2, true),
+        labelMaterial
+      );
+      label.position.y = -.055;
+      label.castShadow = true;
+      group.add(label);
+
+      const topDisc = new THREE.Mesh(new THREE.CylinderGeometry(.755, .755, .055, 128), lidMaterial);
+      topDisc.position.y = 1.755;
+      group.add(topDisc);
+
+      const topInset = new THREE.Mesh(new THREE.CylinderGeometry(.66, .66, .012, 128), new THREE.MeshStandardMaterial({color:0xb89b79, metalness:.82, roughness:.3}));
+      topInset.position.y = 1.789;
+      group.add(topInset);
+
+      const topRim = new THREE.Mesh(new THREE.TorusGeometry(.777, .048, 16, 128), lidMaterial);
+      topRim.rotation.x = Math.PI / 2;
+      topRim.position.y = 1.765;
+      group.add(topRim);
+
+      const bottomRim = new THREE.Mesh(new THREE.TorusGeometry(.785, .045, 16, 128), lidMaterial);
+      bottomRim.rotation.x = Math.PI / 2;
+      bottomRim.position.y = -1.72;
+      group.add(bottomRim);
+
+      const score = new THREE.Mesh(new THREE.TorusGeometry(.43, .008, 8, 96), new THREE.MeshStandardMaterial({color:0x806447, metalness:.8, roughness:.35}));
+      score.rotation.x = Math.PI / 2;
+      score.position.y = 1.799;
+      group.add(score);
+
+      const tabShape = new THREE.Shape();
+      tabShape.moveTo(-.15, -.25);
+      tabShape.quadraticCurveTo(-.24, -.25, -.24, -.13);
+      tabShape.lineTo(-.24, .19);
+      tabShape.quadraticCurveTo(-.24, .3, -.13, .3);
+      tabShape.lineTo(.13, .3);
+      tabShape.quadraticCurveTo(.24, .3, .24, .19);
+      tabShape.lineTo(.24, -.13);
+      tabShape.quadraticCurveTo(.24, -.25, .13, -.25);
+      tabShape.closePath();
+      const hole = new THREE.Path();
+      hole.absellipse(0, .1, .12, .115, 0, Math.PI * 2, true, 0);
+      tabShape.holes.push(hole);
+      const tabGeo = new THREE.ExtrudeGeometry(tabShape, {
+        depth: .024, bevelEnabled: true, bevelSegments: 3,
+        steps: 1, bevelSize: .018, bevelThickness: .012, curveSegments: 20
+      });
+      tabGeo.rotateX(-Math.PI / 2);
+      const tab = new THREE.Mesh(tabGeo, pullMaterial);
+      tab.position.set(0, 1.814, -.015);
+      group.add(tab);
+
+      const rivet = new THREE.Mesh(new THREE.CylinderGeometry(.075, .075, .018, 32), lidMaterial);
+      rivet.position.set(0, 1.808, -.27);
+      group.add(rivet);
+
+      group.userData.setFlavour = (key) => {
+        const flavour = flavours[key] || flavours.signature;
+        const nextTexture = makeLabelTexture(key);
+        labelMaterial.map = nextTexture;
+        labelMaterial.needsUpdate = true;
+        labelTexture.dispose();
+        labelTexture = nextTexture;
+        metal.color.setHex(flavour.metal);
+      };
+      return group;
+    }
+
+    function mountCan(canvas, mode) {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, 1, .1, 100);
+      camera.position.set(0, 0, 7.4);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.1;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      scene.add(new THREE.HemisphereLight(0xffe5c8, 0x2b160e, 2.0));
+      const key = new THREE.DirectionalLight(0xffdfb5, 3.1);
+      key.position.set(-3.5, 5, 5);
+      scene.add(key);
+      const fill = new THREE.PointLight(0xd58b54, 70, 13, 2);
+      fill.position.set(3.5, 1.2, 3);
+      scene.add(fill);
+      const edge = new THREE.PointLight(0xffe2bd, 95, 12, 2);
+      edge.position.set(-3.4, 1.4, -3);
+      scene.add(edge);
+      const low = new THREE.PointLight(0x8a4b2d, 24, 8, 2);
+      low.position.set(0, -3.5, 2);
+      scene.add(low);
+
+      const can = createCan();
+      scene.add(can);
+      can.rotation.y = -.42;
+      can.rotation.z = -.04;
+
+      function resize() {
+        const width = Math.max(1, canvas.clientWidth);
+        const height = Math.max(1, canvas.clientHeight);
+        renderer.setSize(width, height, false);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+        if (mode === "hero") {
+          camera.position.z = width < 640 ? 8.2 : 7.4;
+          can.scale.setScalar(width < 640 ? .86 : 1);
+          can.position.set(width < 640 ? .02 : 1.28, width < 640 ? -.52 : -.02, 0);
+        } else {
+          camera.position.z = width < 640 ? 8.5 : 7.2;
+          can.scale.setScalar(width < 640 ? .9 : 1.02);
+          can.position.set(0, -.02, 0);
+        }
+      }
+      const observer = new ResizeObserver(resize);
+      observer.observe(canvas);
+      resize();
+
+      let pointerX = 0;
+      let pointerY = 0;
+      let drag = false;
+      let lastX = 0;
+      if (mode === "detail") {
+        canvas.addEventListener("pointerdown", event => {
+          drag = true; lastX = event.clientX; canvas.setPointerCapture(event.pointerId);
+        });
+        canvas.addEventListener("pointermove", event => {
+          if (!drag) return;
+          const delta = event.clientX - lastX;
+          can.rotation.y += delta * .009;
+          lastX = event.clientX;
+        });
+        const stopDrag = () => { drag = false; };
+        canvas.addEventListener("pointerup", stopDrag);
+        canvas.addEventListener("pointercancel", stopDrag);
+      } else {
+        canvas.addEventListener("pointermove", event => {
+          const rect = canvas.getBoundingClientRect();
+          pointerX = ((event.clientX - rect.left) / rect.width - .5) * 2;
+          pointerY = ((event.clientY - rect.top) / rect.height - .5) * 2;
+        });
+      }
+
+      return {
+        scene, camera, renderer, can, resize,
+        setFlavour(key) { can.userData.setFlavour(key); },
+        animate(time, scrollProgress = 0) {
+          if (mode === "hero") {
+            const mobile = window.innerWidth < 640;
+            const baseY = mobile ? -.52 : -.02;
+            if (!prefersReduced) {
+              can.rotation.y += .0015;
+              can.rotation.x = THREE.MathUtils.lerp(can.rotation.x, pointerY * -.035, .035);
+              can.rotation.z = THREE.MathUtils.lerp(can.rotation.z, -.04 + pointerX * .025, .035);
+            }
+            if (!drag) {
+              can.rotation.y = mode === "hero" && window.__veloraProgress != null
+                ? THREE.MathUtils.lerp(can.rotation.y, -.42 + window.__veloraProgress * Math.PI * 1.8, .055)
+                : can.rotation.y;
+            }
+            can.position.y = baseY + Math.sin(time * .00075) * .055;
+            if (window.innerWidth >= 640) can.position.x = 1.28 - scrollProgress * .12;
+          } else if (!drag && !prefersReduced) {
+            can.rotation.y += .0032;
+            can.rotation.z = Math.sin(time * .00065) * .018;
+          }
+          renderer.render(scene, camera);
+        },
+        dispose() { observer.disconnect(); renderer.dispose(); }
+      };
+    }
+
+    const heroCanvas = document.getElementById("hero-canvas");
+    const detailCanvas = document.getElementById("detail-canvas");
+    let heroCan, detailCan;
+    try {
+      heroCan = mountCan(heroCanvas, "hero");
+      detailCan = mountCan(detailCanvas, "detail");
+    } catch (error) {
+      console.error("VELORA 3D scene could not initialise", error);
+      document.querySelector(".hero-visual").classList.add("render-fallback");
+      document.querySelector(".detail-product").classList.add("render-fallback");
+    }
+
+
+    // The iced chocolate latte is presented as a photorealistic editorial image.
+    let heroProgress = 0;
+    if (gsapReady && !prefersReduced && heroCan) {
+      ScrollTrigger.create({
+        trigger: "#hero",
+        start: "top top",
+        end: "+=105%",
+        pin: true,
+        scrub: 1.15,
+        onUpdate(self) {
+          heroProgress = self.progress;
+          window.__veloraProgress = self.progress;
+          gsap.to(".hero-copy", { opacity: 1 - self.progress * 1.2, y: -36 * self.progress, duration: .12, overwrite: true });
+          gsap.to(".scroll-cue", { opacity: 1 - self.progress * 2, duration: .1, overwrite: true });
+        }
+      });
+    }
+
+    if (gsapReady && !prefersReduced) {
+      gsap.from(".site-header", { y: -22, opacity: 0, duration: 1, ease: "power3.out" });
+      gsap.from(".hero-copy .eyebrow", { y: 18, opacity: 0, duration: .9, delay: .15, ease: "power3.out" });
+      gsap.from(".hero h1", { y: 55, opacity: 0, duration: 1.2, delay: .25, ease: "power3.out" });
+      gsap.from(".hero-description, .hero-actions", { y: 24, opacity: 0, duration: .9, delay: .55, stagger: .12, ease: "power3.out" });
+    }
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .13, rootMargin: "0px 0px -40px 0px" });
+    document.querySelectorAll(".reveal, .reveal-left").forEach(element => revealObserver.observe(element));
+    document.documentElement.classList.add("motion-ready");
+
+    if (gsapReady && !prefersReduced) {
+      gsap.to(".iced-latte-visual", {
+        yPercent: -4, ease: "none",
+        scrollTrigger: { trigger: ".iced-latte", start: "top bottom", end: "bottom top", scrub: true }
+      });
+      gsap.fromTo(".iced-latte-photo",
+        { clipPath: "inset(13% 12% 13% 12% round 48% 48% 8% 8%)", scale: 1.2, y: 72, rotation: 2.4, opacity: .35 },
+        { clipPath: "inset(0% 0% 0% 0% round 0%)", scale: 1.02, y: 0, rotation: 0, opacity: 1, ease: "power2.out",
+          scrollTrigger: { trigger: ".iced-latte", start: "top 78%", end: "center 42%", scrub: 1.1 } });
+      gsap.to(".ritual img", {
+        yPercent: 8, ease: "none",
+        scrollTrigger: { trigger: ".ritual", start: "top bottom", end: "bottom top", scrub: true }
+      });
+      gsap.from(".craft-card:nth-child(1)", { y: 60, scrollTrigger: { trigger: ".craft-grid", start: "top 78%", end: "top 35%", scrub: true } });
+      gsap.from(".craft-card:nth-child(2)", { y: 85, scrollTrigger: { trigger: ".craft-grid", start: "top 78%", end: "top 35%", scrub: true } });
+      gsap.from(".craft-card:nth-child(3)", { y: 110, scrollTrigger: { trigger: ".craft-grid", start: "top 78%", end: "top 35%", scrub: true } });
+    }
+
+    document.getElementById("menuButton").addEventListener("click", () => {
+      const links = document.querySelector(".nav-links");
+      const open = links.style.display === "flex";
+      links.style.display = open ? "none" : "flex";
+      if (!open) {
+        links.style.position = "absolute";
+        links.style.top = "70px";
+        links.style.left = "0";
+        links.style.right = "0";
+        links.style.padding = "24px";
+        links.style.background = "#21140f";
+        links.style.flexDirection = "column";
+        links.style.alignItems = "flex-start";
+      }
+    });
+
+    const flavourButtons = document.querySelectorAll(".flavour-option");
+    const showcaseSection = document.querySelector(".showcase");
+    flavourButtons.forEach(button => button.addEventListener("click", () => {
+      const key = button.dataset.flavour;
+      const flavour = flavours[key];
+      if (!flavour || !detailCan) return;
+      flavourButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      document.getElementById("flavour-name").textContent = flavour.name;
+      document.getElementById("flavour-note").textContent = flavour.note;
+      const ghostName = document.getElementById("product-flavour-ghost");
+      ghostName.textContent = flavour.name;
+      ghostName.style.color = flavour.accent + "24";
+      document.getElementById("flavour-description").textContent = flavour.description;
+      showcaseSection.style.background = flavour.background;
+      showcaseSection.style.setProperty("--flavour-accent", flavour.accent);
+      if (gsapReady && !prefersReduced) {
+        gsap.fromTo("#flavour-name, #flavour-note, #flavour-description",
+          { opacity: 0, y: 12, filter: "blur(5px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: .65, stagger: .06, ease: "power3.out" });
+        gsap.fromTo("#detail-canvas", { scale: .96, opacity: .72 }, { scale: 1, opacity: 1, duration: .85, ease: "power3.out" });
+      }
+      detailCan.setFlavour(key);
+      detailCan.can.rotation.y += Math.PI * (key === "icedChocolate" ? 2 : 1.4);
+      if (key === "icedChocolate" && gsapReady && !prefersReduced) {
+        gsap.fromTo(".detail-product", { filter: "brightness(1.22) saturate(1.18)" }, { filter: "brightness(1) saturate(1)", duration: 1.1, ease: "power2.out" });
+      }
+    }));
+
+    let previousTime = 0;
+    function frame(time) {
+      if (time - previousTime > 15) {
+        if (heroCan) heroCan.animate(time, heroProgress);
+        if (detailCan) detailCan.animate(time, 0);
+        previousTime = time;
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>
